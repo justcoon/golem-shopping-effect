@@ -41,7 +41,7 @@ The application defines strongly typed Golem platform tools (`Tool.toolDefinitio
 ### Key Features
 - **Two-Phase Checkout & Saga Inventory Reservations**: Manages inventory holds and orders across agents using `@golemcloud/effect-golem` Sagas (`Saga.fallibleTransaction`). `prepareCheckout` locks items with a 10-minute hold—automatically releasing prior reservations in reverse order (LIFO) if any item fails midway. `confirmCheckout` places the order, deferring physical stock deduction until `shipOrder` so pre-shipment cancellations (`cancelOrder`) cleanly restore inventory.
 - **Model Context Protocol (MCP) Integration**: Built-in Streamable HTTP MCP server on port `9007` exposing isolated, role-segregated endpoints for customer shopping (`shop-mcp`) and operations management (`manager-mcp`).
-- **First-Class Tools & Direct In-Process Execution**: Assistants mount tools declaratively using `golemToolToPiAgentTools`, with seamless support for both ambient client RPC and direct in-process execution.
+- **First-Class Tools & Client Invocation**: Assistants mount tools declaratively using `golemToolToPiAgentTools`, seamlessly dispatching via Golem tool clients with fallback to in-process handlers.
 - **RESTful HTTP API**: All agents expose HTTP endpoints declared in `golem.yaml` and mapped directly to agent methods.
 - **Built-in Web Interfaces**: Zero-setup web clients served directly by Golem:
   - `/assistant`: Customer shopping assistant with real-time SSE streaming, collapsible tool inspection, and dynamic recommendations.
@@ -55,7 +55,7 @@ The application defines strongly typed Golem platform tools (`Tool.toolDefinitio
 ## Quick Start
 
 ### 1. Prerequisites
-- [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.3+)
+- [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.4+)
 - [Node.js](https://nodejs.org) (v20+)
 - Running Golem environment (local or cloud). See [Golem Quickstart](https://learn.golem.cloud/quickstart) for more information.
 
