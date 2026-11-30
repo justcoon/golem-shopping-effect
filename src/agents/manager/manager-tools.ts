@@ -116,15 +116,12 @@ export function getManagerPiTools(
 ): AgentTool<TSchema>[] {
   const golemTools = [
     ...golemToolToPiAgentTools(catalogTools, { managerId }, context, {
-      useImpl: true,
       loggerNamespace: "[ManagerAgent]",
     }),
     ...golemToolToPiAgentTools(inventoryTools, { managerId }, context, {
-      useImpl: true,
       loggerNamespace: "[ManagerAgent]",
     }),
     ...golemToolToPiAgentTools(managerOrderTools, { managerId }, context, {
-      useImpl: true,
       loggerNamespace: "[ManagerAgent]",
     }),
   ];

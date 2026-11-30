@@ -98,23 +98,19 @@ export function getShoppingAssistantPiTools(
 ): AgentTool<TSchema>[] {
   return [
     ...golemToolToPiAgentTools(catalogTools, { userId }, context, {
-      useImpl: true,
       loggerNamespace: "[ShoppingAssistant]",
       formatSummary: catalogFormatSummary,
     }),
     ...golemToolToPiAgentTools(inventoryTools, { userId }, context, {
-      useImpl: true,
       loggerNamespace: "[ShoppingAssistant]",
       formatSummary: inventoryFormatSummary,
     }),
     ...golemToolToPiAgentTools(cartTools, { userId }, context, {
-      useImpl: true,
       bind: { "user-id": userId },
       loggerNamespace: "[ShoppingAssistant]",
       formatSummary: cartFormatSummary,
     }),
     ...golemToolToPiAgentTools(customerOrderTools, { userId }, context, {
-      useImpl: true,
       bind: { "user-id": userId },
       loggerNamespace: "[ShoppingAssistant]",
       formatSummary: customerOrderFormatSummary,
