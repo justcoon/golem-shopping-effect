@@ -1,4 +1,4 @@
-import apiClient from "../config";
+import apiClient, { API_BASE_URL } from "../config";
 import { getProductsByIds, type Product } from "./productService.ts";
 import type { PriceFilterOptions } from "@/api/services/pricingService.ts";
 
@@ -146,7 +146,7 @@ export const streamChatWithAssistant = async (
   if (signal?.aborted) return;
 
   // 1. PUT to create or ensure the invocation session
-  const putResponse = await fetch(`/api/v1/assistant/${userId}/chat-stream`, {
+  const putResponse = await fetch(`${API_BASE_URL}/v1/assistant/${userId}/chat-stream`, {
     method: "PUT",
     signal,
     headers: {
@@ -167,15 +167,15 @@ export const streamChatWithAssistant = async (
     throw new Error("Missing Location header from stream session creation");
   }
 
-  // Resolve session path ensuring Vite /api proxy prefix
+  // Resolve session path ensuring optional API base prefix (e.g. Vite /api proxy)
   let sessionPath = location;
   try {
     if (sessionPath.startsWith("http://") || sessionPath.startsWith("https://")) {
       sessionPath = new URL(sessionPath).pathname;
     }
   } catch {}
-  if (!sessionPath.startsWith("/api")) {
-    sessionPath = `/api${sessionPath.startsWith("/") ? "" : "/"}${sessionPath}`;
+  if (API_BASE_URL && !sessionPath.startsWith(API_BASE_URL)) {
+    sessionPath = `${API_BASE_URL}${sessionPath.startsWith("/") ? "" : "/"}${sessionPath}`;
   }
 
   const slotName = "$result";
