@@ -44,9 +44,9 @@ The application defines strongly typed Golem platform tools (`Tool.toolDefinitio
 - **First-Class Tools & Client Invocation**: Assistants mount tools declaratively using `golemToolToPiAgentTools`, seamlessly dispatching via Golem tool clients with fallback to in-process handlers.
 - **RESTful HTTP API**: All agents expose HTTP endpoints declared in `golem.yaml` and mapped directly to agent methods.
 - **Built-in Web Interfaces**: Zero-setup web clients served directly by Golem:
-  - `/assistant`: Customer shopping assistant with real-time SSE streaming, collapsible tool inspection, and dynamic recommendations.
-  - `/manager`: Store operations dashboard for searching, inspecting, modifying, shipping, and cancelling orders, plus inventory checks.
-- **Storefront Frontend**: Vue 3 and Vite e-commerce storefront for product browsing, cart, and checkout.
+  - `/` (`WebFrontend`): Vue 3 and Vite e-commerce storefront for product browsing, cart, checkout, orders, and integrated AI assistant (`/aiassistant`).
+  - `/assistant` (`WebAssistant`): Standalone customer shopping assistant with real-time SSE streaming, collapsible tool inspection, and dynamic recommendations.
+  - `/manager` (`WebManager`): Store operations dashboard for searching, inspecting, modifying, shipping, and cancelling orders, plus inventory checks.
 - **Durable Execution & State**: State persistence, retries, and crash recovery are managed automatically by Golem Cloud.
 - **Agent-to-Agent RPC**: Zero-boilerplate, type-safe RPC between agents with ambient context propagation.
 
@@ -127,13 +127,21 @@ http://localhost:9006/manager
 Empowers store managers to search, inspect, modify, cancel, and ship orders, and inspect catalog/inventory allocations with live SSE streaming and collapsible tool execution details.
 
 ### 7. Storefront Frontend (Vue 3)
-A full e-commerce storefront for product browsing, cart management, and checkout is available in the [`frontend/`](./frontend) directory:
+The Vue 3 e-commerce storefront in [`frontend/`](./frontend) is built automatically during `golem build` / `golem deploy` and hosted directly by Golem at:
+```
+http://localhost:9006/
+```
+> **Note**: Ensure frontend dependencies are installed once before your first `golem build` / `golem deploy`:
+> ```bash
+> cd frontend && npm install
+> ```
+
+For local Vite development with hot module replacement (HMR):
 ```bash
 cd frontend
-npm install
 npm run dev
 ```
-The application will be available at `http://localhost:3000`. See the [Frontend README](./frontend/README.md) for more details.
+The dev server will be available at `http://localhost:3000` (proxying `/api` to `http://localhost:9006`). See the [Frontend README](./frontend/README.md) for more details.
 
 ### 8. Model Context Protocol (MCP) Server Access
 Golem provides two role-isolated MCP endpoints using the **Streamable HTTP** transport on port **9007**:
